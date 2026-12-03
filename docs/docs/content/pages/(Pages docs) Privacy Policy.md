@@ -67,20 +67,22 @@ users.
 
 ## How long we keep it
 
-We keep your account and activity data for as long as your account is active. If you'd like
-your account and its content removed, contact us at brandnova.dev@gmail.com from the email
-address on your account and we'll process that request. Note that because questions and answers
-are connected to a shared knowledge base other students may rely on, we'll let you know what
-specifically would be removed versus what might need to stay (for example, an answer that other
-students are actively relying on) before completing a deletion request. Signing out of the
-mobile app removes your session from the device, and uninstalling the app removes everything the
-app stored on it.
+We keep your account and activity data for as long as your account is active. To delete your
+account, follow the steps on our [Delete Your Account](/pages/delete-your-account) page.
+Deleting your account erases your name, email address and profile photo and closes the
+account. The questions, answers and comments you posted stay, because other students rely on
+them, but they are shown as "Deleted user" and are no longer linked to you. Backups held by
+our hosting and database providers may keep copies for a limited period before they are
+overwritten. Signing out of the mobile app removes your session from the device, and
+uninstalling the app removes everything the app stored on it.
 
 ## Your rights
 
 You can review and correct your name at any time from your profile page, on the website or in
-the app. You can request a copy of your data, or request deletion, by contacting us at
-brandnova.dev@gmail.com. We aim to respond to any request like this within a reasonable time.
+the app. You can request a copy of your data, or deletion of your account, by contacting us at
+brandnova.dev@gmail.com (for deletion, follow the steps on the
+[Delete Your Account](/pages/delete-your-account) page). We aim to respond to any request like
+this within 14 days.
 
 ## Security
 

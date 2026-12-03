@@ -64,6 +64,8 @@ shared operations and runbook at the end. Day-to-day regression checks are in
 - [ ] **Never** run `seed_demo_data --clear` against production (it wipes schools).
 - [ ] Static pages created through the admin: Privacy Policy, Terms, Community Guidelines (public)
       and the Moderator Handbook (staff), all published.
+- [ ] The page /pages/delete-your-account is published, and its address is entered as the deletion URL in the Play Console data safety form.
+- [ ] The manual deletion process is written down and you have done it once on a test account (anonymize in Django admin, inactive, roles removed).
 - [ ] Platform (official) account created, promoted to admin, its id noted for the frontend and
       mobile `PLATFORM_ACCOUNT_ID` variables, before seed questions are posted.
 - [ ] First hubs activated, first representatives and moderators assigned.
@@ -204,6 +206,7 @@ for i in $(seq 1 12); do curl -s -o /dev/null -w "%{http_code} " -X POST $API/au
       request deletion (Apple: a path inside the app, Google: an in-app path plus a web link).
       Decide the path (a "Request account deletion" action that emails or calls a backend
       endpoint) and implement it before submission. Verify the current store wording before submitting.
+- [ ] A "Delete account" row in the mobile Profile that opens the page, or the self-service endpoint, before store submission.
 - [ ] Age rating questionnaire answered (user-generated content, no ads, no purchases).
 - [ ] User-generated content safeguards satisfy store review: report, block or escalate path,
       and a way to contact the developer. Reporting exists, confirm the review notes say where.

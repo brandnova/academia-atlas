@@ -311,6 +311,8 @@ Where: app/globals.css, components/ui
 - [ ] Password change (while logged in)
 - [ ] Self-service account management, modification, deletion/deactivation
 - [ ] Other convenient social login methods (Only if absolutely convenient)
+- [~] Account deletion by email request through the dedicated page /pages/delete-your-account, handled manually in Django admin until self-service exists (specified in the backend account deletion issue)
+- [ ] Self-service account management, modification and deactivation
 
 ## Search (Future)
 - [ ] Search answers directly, not just questions

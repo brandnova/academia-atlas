@@ -701,6 +701,24 @@ mobile client.
   CORS_ALLOWED_ORIGINS includes http://localhost:8081 for the Expo web preview,
   and the server runs on 0.0.0.0:8000 (make run-lan).
 
+## Mobile App Links (Post-MVP)
+Not a numbered phase. New apps.mobileapp, one settings row behind a public read endpoint
+and an admin PATCH, so the web's mobile app promotion can be switched, re-linked and
+moved from an APK to a store listing without a deploy.
+- Replaces the env-var gating planned in feature-list.md (NEXT_PUBLIC_APP_STORE_URL and
+  friends). Deviation noted and accepted.
+- MobileAppConfig is a single row (get_solo()), links only, no uploads. The public view
+  reads without creating the row.
+- The priority rule (a store link beats the APK on Android, iPhone only gets an App Store
+  link) lives in MobileAppConfig.public_payload(), once, so clients stay trivial.
+- Public view has no authentication on purpose, so a stale token cookie can never turn a
+  banner lookup into a 401. Only https links are accepted by the API, and the payload
+  re-checks https because Django admin does not apply that check.
+- No AdminActionLog entry: updated_by on the row is the trail, the history of this setting
+  is not worth a log type. Revisit if that changes.
+- Not cached server side (one tiny read, clients cache for 10 minutes). Add apps.core.cache
+  if traffic ever warrants it.
+
 ### Known Deviations From Docs
 None, cleared by the November 5, 2026 docs sync.
 

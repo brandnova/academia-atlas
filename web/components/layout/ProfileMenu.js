@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, User, Flag, LogOut } from "lucide-react";
+import { CircleUser, User, Flag, LogOut } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import Dropdown from "@/components/ui/Dropdown";
@@ -30,8 +30,8 @@ export default function ProfileMenu() {
           onClick={toggle}
           className="flex items-center gap-1.5 text-sm px-2 py-1.5 rounded hover:bg-gray-50 dark:hover:bg-gray-800"
         >
-          <span className="max-w-[140px] truncate">{truncateName(user.full_name)}</span>
-          <ChevronDown className="w-4 h-4 text-muted" />
+          <span className="hidden sm:inline max-w-[10rem] truncate">{truncateName(user.full_name)}</span>
+          <CircleUser className="w-5 h-5 text-muted" aria-hidden="true" />
         </button>
       )}
     >

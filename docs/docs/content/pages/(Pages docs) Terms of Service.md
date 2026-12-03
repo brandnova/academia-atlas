@@ -42,7 +42,10 @@ Academia Atlas is provided "as is." We do our best to keep it accurate, secure, 
 
 ## Termination
 
-You may stop using Academia Atlas at any time. We may suspend or terminate accounts that violate these terms. See our [Privacy Policy](/pages/privacy-policy) for what happens to your data if your account is removed.
+You may stop using Academia at any time, and you can delete your account by following the
+steps on our [Delete Your Account](/pages/delete-your-account) page. We may suspend or
+terminate accounts that violate these terms. See our [Privacy Policy](/pages/privacy-policy)
+for what happens to your data if your account is removed.
 
 ## Changes to these terms
 

@@ -297,6 +297,22 @@ hub-specific). Deleting a `StaticPage` is a genuine hard delete, unlike
 `School`/`Department`, since nothing else has a foreign key into it and
 draft/publish already covers the "hide without losing" case.
 
+### MobileAppConfig
+Single settings row for the web's mobile app promotion. Never listed, read through
+`get_solo()`. Links only, no file uploads.
+
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | Primary Key | Unique identifier |
+| is_enabled | Boolean | Default: False | Master switch for the banner and links |
+| version_label | String | Max 40, blank allowed | Shown next to the APK, e.g. "v1.0.0 beta" |
+| apk_url | URL | Max 500, blank allowed | Direct APK download, https only through the API |
+| play_store_url | URL | Max 500, blank allowed | Overrides the APK for Android when set |
+| app_store_url | URL | Max 500, blank allowed | The only iPhone link |
+| updated_by | ForeignKey(User) | Nullable, SET_NULL | Last admin who saved it |
+| created_at | DateTime | Auto now | Creation timestamp |
+| updated_at | DateTime | Auto now | Last update timestamp |
+
 ### AdminActionLog
 Append-only record of privileged admin actions that otherwise leave no
 trace. `Report` and `HubActivationRequest` already store `resolved_by` /
