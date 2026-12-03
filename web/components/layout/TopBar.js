@@ -17,8 +17,9 @@ export default function TopBar({ onMenuClick }) {
         >
           <Menu className="w-5 h-5" />
         </button>
-        <Link href="/" className="font-semibold">
-          Academia Atlas
+        <Link href="/" aria-label="Academia Atlas" className="font-semibold text-lg whitespace-nowrap shrink-0">
+          <span className="min-[380px]:hidden">A-Atlas</span>
+          <span className="hidden min-[380px]:inline">Academia Atlas</span>
         </Link>
       </div>
       <div className="flex items-center gap-1 sm:gap-2">

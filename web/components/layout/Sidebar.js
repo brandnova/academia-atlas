@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Home, School, Tag, Search, PlusCircle, ShieldCheck, Wrench } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import PagesDropdown from "./PagesDropdown";
+import GetAppLinks from "./GetAppLinks";
 
 const BASE_LINKS = [
   { href: "/", label: "Home", icon: Home },
@@ -89,6 +90,12 @@ export default function Sidebar({ isOpen, onClose }) {
             </>
           )}
         </nav>
+
+        <GetAppLinks
+          variant="sidebar"
+          onNavigate={onClose}
+          className="px-2 py-3 border-t border-[var(--color-border)]"
+        />
       </aside>
     </>
   );

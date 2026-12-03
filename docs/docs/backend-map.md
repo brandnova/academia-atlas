@@ -359,6 +359,26 @@ published public pages. Reads return the same 404 for nonexistent and
 invisible pages. Detail GET uses the slug while PATCH/DELETE use the UUID on
 the same route shape.
 
+### `apps.mobileapp`
+
+Owns the single settings row behind the web's mobile app promotion (the "Get the app"
+banner and links). Links only, no file uploads. Contract: Mobile App Links in
+[api-contract.md](api-contract.md). Model: `MobileAppConfig` in
+[database-schema.md](database-schema.md).
+
+| File | Responsibility |
+|---|---|
+| `models.py` | `MobileAppConfig`: one row (enabled switch, version label, APK, Google Play and App Store links, last editor), `get_solo()`, and `public_payload()`, which holds the priority rule (a store link beats the APK on Android, iPhone only gets an App Store link) and re-checks https |
+| `serializers.py` | Admin read and update representation, every link validated as https or blank, `updated_by` as `{ id, full_name }` |
+| `views.py` | Public read (no authentication on purpose, reads without creating the row) and admin read and patch (records the last editor) |
+| `urls.py` | `mobile-app/` and `admin/mobile-app/` |
+| `admin.py` | Single-row admin: no add once the row exists, no delete, records the editor |
+| `tests.py` | None yet, verified with cURL (see BUILD_LOG_BACKEND.md, Mobile App Links) |
+
+The public view sets `authentication_classes = []`, so a stale token cookie can never turn a
+banner lookup into a 401. It is not cached server side (one tiny read, the web client caches
+it for about 10 minutes). There is no AdminActionLog entry, `updated_by` is the trail.
+
 ## 5. Route map
 
 `config/urls.py` mounts the route groups below at `/api/v1/`. This table is a
@@ -404,6 +424,8 @@ or admin, and **admin** means platform admin.
 | `reports` | `POST /reports/{id}/escalate/` | Staff escalation for a hub report |
 | `pages` | `GET /pages/`, `GET /pages/{slug}/` | Public/staff/admin visibility tiers |
 | `pages` | `POST /pages/`, `PATCH`, `DELETE /pages/{id}/` | Admin page management |
+| `mobileapp` | `GET /mobile-app/` | Public, no authentication. Link payload with the priority rule applied, https only |
+| `mobileapp` | `GET`, `PATCH /admin/mobile-app/` | Admin. Single settings row, last editor recorded |
 
 ## 6. Shared behavior
 

@@ -79,7 +79,7 @@ Browser -> Next route handler /api/backend/[...path] -> Django /api/v1/...
 | `/profile` | `profile/page.js` | Client | `/users/me/` GET and PATCH, tabs. Private |
 | `/my-reports` | `my-reports/page.js` | Server wrapper | noindex metadata, MyReportsClient. Private |
 | `/moderation` | `moderation/page.js` | Client | StaffGuides, one HubTeamManager per hub the user helps manage. Staff only |
-| `/admin` | `admin/page.js` | Client | ReportsDashboard, SchoolsManager, ActivationRequestsQueue, UsersManager, TagsManager, PagesManager, AdminHubPicker. Admin only |
+| `/admin` | `admin/page.js` | Client | ReportsDashboard, SchoolsManager, ActivationRequestsQueue, UsersManager, TagsManager, PagesManager, MobileAppManager, AdminHubPicker. Admin only |
 | `/pages/[slug]` | `pages/[slug]/page.js` | Server | `/pages/{slug}/`. Markdown. `error.js`, `not-found.js` |
 | `/api/backend/[...path]` | `api/backend/[...path]/route.js` | Route handler | The proxy described above |
 | `/api/backend/auth/google` | `api/backend/auth/google/route.js` | Route handler | POST. Exchanges the Google token and sets the cookies |
@@ -113,6 +113,7 @@ optional catch-all.
 | `reportLabels.js`, `schoolLabels.js` | label maps and option lists | Enum to label |
 | `timeAgo.js` | `timeAgo(dateStr)` | Relative time, null for a missing or invalid date |
 | `useDebouncedValue.js` | `useDebouncedValue(value, delay = 500)` | Debounce hook |
+| `appPromo.js` | `getMobileAppConfig, clearMobileAppConfigCache, detectPlatform, linkFor, linksForDisplay, isDismissed, rememberDismissal, useMobileAppConfig, PLATFORM_META, captionFor` | Mobile app promotion: one shared request (10 minute session cache), platform detection, 30 day dismissal, https only |
 
 ## 6. `components/`
 
@@ -140,14 +141,17 @@ Props are listed as they exist in code. "Calls" lists the API endpoints a compon
 
 | File | Props | Notes |
 |---|---|---|
-| `AppShell.js` | `children` | TopBar, Sidebar, main, Footer, AskFab, NavigationProgressBar |
+| `AppShell.js` | `children` | TopBar, Sidebar, main, Footer, AskFab, AppPromoBanner, NavigationProgressBar |
 | `TopBar.js` | `onMenuClick` | Wordmark link, ThemeToggle, NotificationBell, ProfileMenu |
-| `Sidebar.js` | `isOpen`, `onClose` | Overlay drawer at every width, Escape and backdrop close, inert when closed |
+| `Sidebar.js` | `isOpen`, `onClose` | Overlay drawer at every width, Escape and backdrop close, inert when closed, GetAppLinks at the bottom |
 | `AskFab.js` | none | Floating Ask button below `sm`, signed in only, hidden on forms and staff tools |
 | `ProfileMenu.js` | none | Dropdown with profile and My reports links, log out |
 | `ThemeToggle.js` | none | Icon button, CSS-swapped icon so it never flashes wrong |
 | `PagesDropdown.js` | `onNavigate` | Published static pages. Calls `/pages/` |
-| `NavigationProgressBar.js`, `Footer.js` | none | Route progress bar, footer |
+| `NavigationProgressBar.js` | none | Route progress bar |
+| `Footer.js` | none | Footer with GetAppLinks |
+| `AppPromoBanner.js` | none | Slim fixed bottom bar on Android and iPhone browsers, 3 second delay, hidden while typing and on forms and staff tools, 30 day dismissal, sets --promo-offset |
+| `GetAppLinks.js` | `variant` (footer, sidebar), `className`, `onNavigate` | Per-device chips and links with icons |
 
 ### Feature components
 
@@ -167,7 +171,7 @@ Props are listed as they exist in code. "Calls" lists the API endpoints a compon
 | tags | `TagsBrowseClient`, `TagQuestionsClient` (`tagName`) | `/tags/`, `/tags/{name}/questions/` |
 | profile | `ActivityFeed` (`userId`), `QuestionsTab` (`userId`), `AnswersTab`, `CommentsTab` | `/questions/?author=`, `/users/me/answers/`, `/users/me/comments/` |
 | moderation | `HubTeamManager` (`hub`, `canManageModerators`, `canManageRepresentatives`, `canManageDepartments`, `isModerator`), `TeamMemberList` (`hubId`, `role`, `canManage`, `isAdmin`), `UserSearchPicker` (`onSelect`, `excludeIds`, `disabled`), `HubDepartmentsTab` (`schoolId`), `HubUnansweredTab` (`hubId`, `isModerator`), `UnansweredQueue` (`hubId`, `showSchool`), `ReportsDashboard`, `StaffGuides`, `AdminHubPicker` | `/hubs/{id}/{moderators or representatives}/` list, POST, DELETE, `/users/search/`, `/questions/unanswered/`, `/reports/` list, `resolve`, `reject`, `/pages/`, `/hubs/by-school/{id}/` |
-| admin | `SchoolsManager`, `SchoolAdminRow` (`school`, `onUpdated`), `SchoolFormModal` (`school`, `onClose`, `onSaved`), `ActivationRequestsQueue`, `UsersManager`, `TagsManager`, `TagMergeControl` (`tag`, `onMerged`, `onCancel`), `PagesManager`, `PageFormModal` (`page`, `onClose`, `onSaved`), `HubStatusControl` (`hub`, `onChanged`) | `/schools/` GET, POST, PATCH, `/hubs/activation-requests/` list, `approve`, `reject`, `/admin/users/` GET and PATCH, `/tags/` list, `merge`, DELETE, `/pages/` GET, POST, PATCH, DELETE, PATCH `/hubs/{id}/` |
+| admin | `SchoolsManager`, `SchoolAdminRow` (`school`, `onUpdated`), `SchoolFormModal` (`school`, `onClose`, `onSaved`), `ActivationRequestsQueue`, `UsersManager`, `TagsManager`, `TagMergeControl` (`tag`, `onMerged`, `onCancel`), `PagesManager`, `PageFormModal` (`page`, `onClose`, `onSaved`), `HubStatusControl` (`hub`, `onChanged`), `MobileAppManager` | `/schools/` GET, POST, PATCH, `/hubs/activation-requests/` list, `approve`, `reject`, `/admin/users/` GET and PATCH, `/tags/` list, `merge`, DELETE, `/pages/` GET, POST, PATCH, DELETE, PATCH `/hubs/{id}/`, `/admin/mobile-app/` GET and PATCH |
 
 ## 7. Endpoint index (endpoint to callers)
 
@@ -192,6 +196,7 @@ Props are listed as they exist in code. "Calls" lists the API endpoints a compon
 | `/notifications/...` | NotificationBell, notifications page |
 | `/reports/...` | ReportButton, EscalateButton, MyReportsClient, ReportsDashboard |
 | `/admin/users/...` | UsersManager |
+| `/mobile-app/`, `/admin/mobile-app/` | AppPromoBanner, GetAppLinks, MobileAppManager |
 | `/pages/...` | PagesDropdown, StaffGuides, PagesManager, PageFormModal, pages/[slug] |
 
 ## 8. Permissions on the client
@@ -225,6 +230,7 @@ Props are listed as they exist in code. "Calls" lists the API endpoints a compon
 - Notification and report links come from `link_target`, `null` means no link.
 - Reports are private: `/my-reports` only, never on the profile, never reviewer or
   escalation data.
+- AppPromoBanner is a fixed bar. It sets `--promo-offset` on `<html>` (AskFab rises above it) and pads `<body>`, and removes both when hidden. Never add a second fixed bottom element without reading that variable.
 - `router.refresh()` updates server props but never resets a client component's own state,
   reset loading state explicitly after a success.
 

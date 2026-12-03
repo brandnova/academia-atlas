@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.search",
     "apps.reports",
     "apps.pages",
+    "apps.mobileapp",
 ]
 
 MIDDLEWARE = [

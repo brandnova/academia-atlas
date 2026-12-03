@@ -27,7 +27,9 @@ export default function AskFab() {
       href="/questions/new"
       aria-label="Ask a question"
       className="sm:hidden fixed right-4 z-sticky flex items-center gap-1.5 rounded-lg bg-accent text-white shadow-lg pl-3.5 pr-4 py-3 text-sm font-medium"
-      style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+      style={{
+        bottom: "calc(1rem + env(safe-area-inset-bottom, 0px) + var(--promo-offset, 0px))",
+      }}
     >
       <Plus className="w-5 h-5" />
       Ask

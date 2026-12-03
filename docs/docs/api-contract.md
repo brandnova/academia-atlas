@@ -2887,6 +2887,50 @@ The `secret` is shown once at creation only, only a hash is stored.
 
 ---
 
+## Mobile App Links
+
+Admin-managed links for the web's mobile app promotion. One settings row, never listed.
+
+### Get Mobile App Links
+**Endpoint:** `GET /api/v1/mobile-app/`
+
+Public, no authentication (it never varies by user). The priority rule is applied
+server side: on Android a store link beats the APK, iPhone only gets an App Store link.
+Only https links are ever returned.
+
+**Response (200 OK):**
+```json
+{
+  "enabled": true,
+  "version_label": "v1.0.0 beta",
+  "android": { "url": "https://...", "kind": "apk" },
+  "ios": null
+}
+```
+`kind` is `"apk"` or `"store"`. `android` and `ios` are `null` when no link exists for
+that platform. When the promotion is off, or nothing has been configured yet, the response
+is `{ "enabled": false, "version_label": "", "android": null, "ios": null }`. Not cached
+server side, clients cache it for about 10 minutes.
+
+### Get Mobile App Settings (Admin Only)
+**Endpoint:** `GET /api/v1/admin/mobile-app/`
+
+Returns the raw settings (creating the row on first read): `is_enabled`, `version_label`,
+`apk_url`, `play_store_url`, `app_store_url`, `updated_by` (`{ id, full_name }` or `null`) and
+`updated_at`.
+
+### Update Mobile App Settings (Admin Only)
+**Endpoint:** `PATCH /api/v1/admin/mobile-app/`
+
+All fields optional. Each URL must be a valid `https://` URL or blank:
+```json
+{ "apk_url": ["Enter a valid https URL."] }
+```
+`version_label` is at most 40 characters. Returns the same shape as the admin GET. Only the
+last editor is recorded (`updated_by`), no entry is written to the admin action log.
+
+---
+
 ## Error Formats
 
 ### 400 Bad Request
