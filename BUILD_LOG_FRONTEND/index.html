@@ -1661,6 +1661,13 @@ distinctive enough on its own.</p>
 - Load-more failures now show on the three profile tabs and UnansweredQueue.
 - ReportButton and EscalateButton use FormField. The school filters do too.
 - CommentThread's post box is an Input with an accessible name.</p>
+<p>Mobile app promotion.
+- AppPromoBanner (fixed bottom bar on Android and iPhone browsers, 3 second delay, hidden
+  while typing and on forms and staff tools, dismissed for 30 days) driven by
+  GET /mobile-app/ through lib/appPromo.js (one shared request, 10 minute sessionStorage
+  cache, https only). A fixed bar was chosen over an in-flow one to avoid layout shift. It
+  sets --promo-offset for AskFab and pads the body bottom.
+- GetAppLinks for the footer and sidebar. MobileAppManager is the admin form.</p>
 <h2 id="frontend-design-decisions">Frontend Design Decisions</h2>
 <ul>
 <li>Light and dark themes shipped together, with a manual toggle persisted in

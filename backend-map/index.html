@@ -662,6 +662,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#appsmobileapp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apps.mobileapp
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1369,6 +1380,17 @@
     <span class="md-ellipsis">
       
         apps.pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appsmobileapp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apps.mobileapp
       
     </span>
   </a>
@@ -2340,6 +2362,48 @@ representative and includes all published pages; other visitors see only
 published public pages. Reads return the same 404 for nonexistent and
 invisible pages. Detail GET uses the slug while PATCH/DELETE use the UUID on
 the same route shape.</p>
+<h3 id="appsmobileapp"><code>apps.mobileapp</code></h3>
+<p>Owns the single settings row behind the web's mobile app promotion (the "Get the app"
+banner and links). Links only, no file uploads. Contract: Mobile App Links in
+<a href="../api-contract/">api-contract.md</a>. Model: <code>MobileAppConfig</code> in
+<a href="../database-schema/">database-schema.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models.py</code></td>
+<td><code>MobileAppConfig</code>: one row (enabled switch, version label, APK, Google Play and App Store links, last editor), <code>get_solo()</code>, and <code>public_payload()</code>, which holds the priority rule (a store link beats the APK on Android, iPhone only gets an App Store link) and re-checks https</td>
+</tr>
+<tr>
+<td><code>serializers.py</code></td>
+<td>Admin read and update representation, every link validated as https or blank, <code>updated_by</code> as <code>{ id, full_name }</code></td>
+</tr>
+<tr>
+<td><code>views.py</code></td>
+<td>Public read (no authentication on purpose, reads without creating the row) and admin read and patch (records the last editor)</td>
+</tr>
+<tr>
+<td><code>urls.py</code></td>
+<td><code>mobile-app/</code> and <code>admin/mobile-app/</code></td>
+</tr>
+<tr>
+<td><code>admin.py</code></td>
+<td>Single-row admin: no add once the row exists, no delete, records the editor</td>
+</tr>
+<tr>
+<td><code>tests.py</code></td>
+<td>None yet, verified with cURL (see BUILD_LOG_BACKEND.md, Mobile App Links)</td>
+</tr>
+</tbody>
+</table>
+<p>The public view sets <code>authentication_classes = []</code>, so a stale token cookie can never turn a
+banner lookup into a 401. It is not cached server side (one tiny read, the web client caches
+it for about 10 minutes). There is no AdminActionLog entry, <code>updated_by</code> is the trail.</p>
 <h2 id="5-route-map">5. Route map</h2>
 <p><code>config/urls.py</code> mounts the route groups below at <code>/api/v1/</code>. This table is a
 navigation aid; request and response schemas, complete permission behavior
@@ -2516,6 +2580,16 @@ or admin, and <strong>admin</strong> means platform admin.</p>
 <td><code>pages</code></td>
 <td><code>POST /pages/</code>, <code>PATCH</code>, <code>DELETE /pages/{id}/</code></td>
 <td>Admin page management</td>
+</tr>
+<tr>
+<td><code>mobileapp</code></td>
+<td><code>GET /mobile-app/</code></td>
+<td>Public, no authentication. Link payload with the priority rule applied, https only</td>
+</tr>
+<tr>
+<td><code>mobileapp</code></td>
+<td><code>GET</code>, <code>PATCH /admin/mobile-app/</code></td>
+<td>Admin. Single settings row, last editor recorded</td>
 </tr>
 </tbody>
 </table>

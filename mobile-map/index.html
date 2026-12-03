@@ -1293,7 +1293,8 @@ read <a href="../design-guide/">design-guide.md</a>, for history and decisions r
   (native stack, bottom tabs) plus a custom slide-over drawer. Icons: FontAwesome6 through <code>@expo/vector-icons</code>.
   Font: Plus Jakarta Sans 400 to 800 (<code>@expo-google-fonts/plus-jakarta-sans</code>).</li>
 <li>Native modules: <code>expo-secure-store</code>, <code>expo-network</code>, <code>expo-splash-screen</code>, <code>expo-linking</code>,
-  <code>expo-constants</code>, <code>expo-font</code>, <code>@react-native-google-signin/google-signin</code> (native Google sign in).
+  <code>expo-constants</code>, <code>expo-font</code>, <code>expo-updates</code>, <code>expo-system-ui</code>,
+  <code>@react-native-google-signin/google-signin</code> (native Google sign in).
   Web preview only: <code>react-native-web</code>, <code>expo-auth-session</code>, <code>expo-web-browser</code>.</li>
 <li>No state library. Plain React context providers plus two data hooks (<code>useQuery</code>, <code>usePagedList</code>).</li>
 <li>Builds: <code>eas.json</code> has <code>development</code>, <code>preview</code> (APK) and <code>production</code> profiles. The <code>env</code> block of a
@@ -1777,7 +1778,7 @@ https links in the app need Android intent filters with autoVerify and <code>ass
 <tr>
 <td><code>Sheet.tsx</code></td>
 <td><code>Sheet</code> (<code>visible</code>, <code>onClose</code>, <code>title</code>, <code>label</code>, <code>scroll</code>, <code>footer</code>, <code>showClose</code>, <code>headerRight</code>), <code>ActionSheet</code>, <code>ConfirmSheet</code>, <code>SheetAction</code></td>
-<td>Bottom sheet, max 82 percent height</td>
+<td>Bottom sheet, max 82 percent height; swipe down on the handle and title area dismisses</td>
 </tr>
 <tr>
 <td><code>States.tsx</code></td>
@@ -2041,7 +2042,7 @@ https links in the app need Android intent filters with autoVerify and <code>ass
 <li><strong>New env variable:</strong> read it in <code>config/app.ts</code>, add it to <code>.env.example</code>, <code>eas.json</code> and section 2.</li>
 </ul>
 <h2 id="17-known-gaps">17. Known gaps</h2>
-<p>See "Known gaps" in the Mobile section of <a href="../feature-list/">feature-list.md</a>: sheet swipe down, offline cache,
+<p>See "Known gaps" in the Mobile section of <a href="../feature-list/">feature-list.md</a>: offline cache,
 https app links (launch), VoiceOver and all iOS checks (untested), native Google sign in verification on the final build.</p>
 <h2 id="18-keeping-this-file-current">18. Keeping this file current</h2>
 <p>After any new file, route or shared component, regenerate the lists and update the matching section:</p>

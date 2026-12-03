@@ -576,6 +576,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mobileappconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MobileAppConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#adminactionlog" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1471,6 +1482,17 @@
     <span class="md-ellipsis">
       
         StaticPage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mobileappconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MobileAppConfig
       
     </span>
   </a>
@@ -2838,6 +2860,75 @@ globally, not scoped to a specific hub, since page visibility isn't
 hub-specific). Deleting a <code>StaticPage</code> is a genuine hard delete, unlike
 <code>School</code>/<code>Department</code>, since nothing else has a foreign key into it and
 draft/publish already covers the "hide without losing" case.</p>
+<h3 id="mobileappconfig">MobileAppConfig</h3>
+<p>Single settings row for the web's mobile app promotion. Never listed, read through
+<code>get_solo()</code>. Links only, no file uploads.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>UUID</td>
+<td>Primary Key</td>
+<td>Unique identifier</td>
+</tr>
+<tr>
+<td>is_enabled</td>
+<td>Boolean</td>
+<td>Default: False</td>
+<td>Master switch for the banner and links</td>
+</tr>
+<tr>
+<td>version_label</td>
+<td>String</td>
+<td>Max 40, blank allowed</td>
+<td>Shown next to the APK, e.g. "v1.0.0 beta"</td>
+</tr>
+<tr>
+<td>apk_url</td>
+<td>URL</td>
+<td>Max 500, blank allowed</td>
+<td>Direct APK download, https only through the API</td>
+</tr>
+<tr>
+<td>play_store_url</td>
+<td>URL</td>
+<td>Max 500, blank allowed</td>
+<td>Overrides the APK for Android when set</td>
+</tr>
+<tr>
+<td>app_store_url</td>
+<td>URL</td>
+<td>Max 500, blank allowed</td>
+<td>The only iPhone link</td>
+</tr>
+<tr>
+<td>updated_by</td>
+<td>ForeignKey(User)</td>
+<td>Nullable, SET_NULL</td>
+<td>Last admin who saved it</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DateTime</td>
+<td>Auto now</td>
+<td>Creation timestamp</td>
+</tr>
+<tr>
+<td>updated_at</td>
+<td>DateTime</td>
+<td>Auto now</td>
+<td>Last update timestamp</td>
+</tr>
+</tbody>
+</table>
 <h3 id="adminactionlog">AdminActionLog</h3>
 <p>Append-only record of privileged admin actions that otherwise leave no
 trace. <code>Report</code> and <code>HubActivationRequest</code> already store <code>resolved_by</code> /

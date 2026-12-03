@@ -1731,6 +1731,8 @@ shared operations and runbook at the end. Day-to-day regression checks are in
 <li>[ ] <strong>Never</strong> run <code>seed_demo_data --clear</code> against production (it wipes schools).</li>
 <li>[ ] Static pages created through the admin: Privacy Policy, Terms, Community Guidelines (public)
       and the Moderator Handbook (staff), all published.</li>
+<li>[ ] The page /pages/delete-your-account is published, and its address is entered as the deletion URL in the Play Console data safety form.</li>
+<li>[ ] The manual deletion process is written down and you have done it once on a test account (anonymize in Django admin, inactive, roles removed).</li>
 <li>[ ] Platform (official) account created, promoted to admin, its id noted for the frontend and
       mobile <code>PLATFORM_ACCOUNT_ID</code> variables, before seed questions are posted.</li>
 <li>[ ] First hubs activated, first representatives and moderators assigned.</li>
@@ -1840,10 +1842,10 @@ for i in $(seq 1 12); do curl -s -o /dev/null -w &quot;%{http_code} &quot; -X PO
 <li>[ ] EAS build profiles for development, preview and production.</li>
 <li>[ ] Development build with the real identifiers, then a preview build for testers.</li>
 <li>[ ] iOS certificates and Android keystores managed through EAS, stored in the password manager.</li>
-<li>[ ] Decision on EAS Update (channels and a rollback plan if yes).</li>
+<li>[x] EAS Update configured. Publish JS and asset fixes with <code>eas update --channel preview|production --message "..."</code>. A new native module, native app.json change or SDK upgrade needs a version bump and a new build.</li>
 <li>[ ] Crash reporting (Sentry or equivalent) added before the first tester build. If added, wire it into ErrorBoundary.componentDidCatch.</li>
 <li>[ ] Pre-flight before every EAS build: typecheck, expo-doctor, <code>npx expo export --platform android</code>, <code>npx expo prebuild --platform android --no-install --clean</code> then <code>rm -rf android</code>.</li>
-<li>[ ] Build budget tracked (free tier, local builds with <code>eas build --local</code> do not use cloud builds). Decision on EAS Update (expo-updates, runtimeVersion) made before the last native build.</li>
+<li>[ ] Build budget tracked (free tier, local builds with <code>eas build --local</code> do not use cloud builds).</li>
 </ul>
 <h3 id="33-google-sign-in">3.3 Google sign in</h3>
 <ul>
@@ -1880,6 +1882,7 @@ for i in $(seq 1 12); do curl -s -o /dev/null -w &quot;%{http_code} &quot; -X PO
       request deletion (Apple: a path inside the app, Google: an in-app path plus a web link).
       Decide the path (a "Request account deletion" action that emails or calls a backend
       endpoint) and implement it before submission. Verify the current store wording before submitting.</li>
+<li>[ ] A "Delete account" row in the mobile Profile that opens the page, or the self-service endpoint, before store submission.</li>
 <li>[ ] Age rating questionnaire answered (user-generated content, no ads, no purchases).</li>
 <li>[ ] User-generated content safeguards satisfy store review: report, block or escalate path,
       and a way to contact the developer. Reporting exists, confirm the review notes say where.</li>

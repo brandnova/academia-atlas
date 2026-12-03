@@ -1463,7 +1463,7 @@ and for history and decisions read <a href="../BUILD_LOG_FRONTEND/">BUILD_LOG_FR
 <td><code>/admin</code></td>
 <td><code>admin/page.js</code></td>
 <td>Client</td>
-<td>ReportsDashboard, SchoolsManager, ActivationRequestsQueue, UsersManager, TagsManager, PagesManager, AdminHubPicker. Admin only</td>
+<td>ReportsDashboard, SchoolsManager, ActivationRequestsQueue, UsersManager, TagsManager, PagesManager, MobileAppManager, AdminHubPicker. Admin only</td>
 </tr>
 <tr>
 <td><code>/pages/[slug]</code></td>
@@ -1610,6 +1610,11 @@ optional catch-all.</p>
 <td><code>useDebouncedValue(value, delay = 500)</code></td>
 <td>Debounce hook</td>
 </tr>
+<tr>
+<td><code>appPromo.js</code></td>
+<td><code>getMobileAppConfig, clearMobileAppConfigCache, detectPlatform, linkFor, linksForDisplay, isDismissed, rememberDismissal, useMobileAppConfig, PLATFORM_META, captionFor</code></td>
+<td>Mobile app promotion: one shared request (10 minute session cache), platform detection, 30 day dismissal, https only</td>
+</tr>
 </tbody>
 </table>
 <h2 id="6-components">6. <code>components/</code></h2>
@@ -1704,7 +1709,7 @@ optional catch-all.</p>
 <tr>
 <td><code>AppShell.js</code></td>
 <td><code>children</code></td>
-<td>TopBar, Sidebar, main, Footer, AskFab, NavigationProgressBar</td>
+<td>TopBar, Sidebar, main, Footer, AskFab, AppPromoBanner, NavigationProgressBar</td>
 </tr>
 <tr>
 <td><code>TopBar.js</code></td>
@@ -1714,7 +1719,7 @@ optional catch-all.</p>
 <tr>
 <td><code>Sidebar.js</code></td>
 <td><code>isOpen</code>, <code>onClose</code></td>
-<td>Overlay drawer at every width, Escape and backdrop close, inert when closed</td>
+<td>Overlay drawer at every width, Escape and backdrop close, inert when closed, GetAppLinks at the bottom</td>
 </tr>
 <tr>
 <td><code>AskFab.js</code></td>
@@ -1737,9 +1742,24 @@ optional catch-all.</p>
 <td>Published static pages. Calls <code>/pages/</code></td>
 </tr>
 <tr>
-<td><code>NavigationProgressBar.js</code>, <code>Footer.js</code></td>
+<td><code>NavigationProgressBar.js</code></td>
 <td>none</td>
-<td>Route progress bar, footer</td>
+<td>Route progress bar</td>
+</tr>
+<tr>
+<td><code>Footer.js</code></td>
+<td>none</td>
+<td>Footer with GetAppLinks</td>
+</tr>
+<tr>
+<td><code>AppPromoBanner.js</code></td>
+<td>none</td>
+<td>Slim fixed bottom bar on Android and iPhone browsers, 3 second delay, hidden while typing and on forms and staff tools, 30 day dismissal, sets --promo-offset</td>
+</tr>
+<tr>
+<td><code>GetAppLinks.js</code></td>
+<td><code>variant</code> (footer, sidebar), <code>className</code>, <code>onNavigate</code></td>
+<td>Per-device chips and links with icons</td>
 </tr>
 </tbody>
 </table>
@@ -1825,8 +1845,8 @@ optional catch-all.</p>
 </tr>
 <tr>
 <td>admin</td>
-<td><code>SchoolsManager</code>, <code>SchoolAdminRow</code> (<code>school</code>, <code>onUpdated</code>), <code>SchoolFormModal</code> (<code>school</code>, <code>onClose</code>, <code>onSaved</code>), <code>ActivationRequestsQueue</code>, <code>UsersManager</code>, <code>TagsManager</code>, <code>TagMergeControl</code> (<code>tag</code>, <code>onMerged</code>, <code>onCancel</code>), <code>PagesManager</code>, <code>PageFormModal</code> (<code>page</code>, <code>onClose</code>, <code>onSaved</code>), <code>HubStatusControl</code> (<code>hub</code>, <code>onChanged</code>)</td>
-<td><code>/schools/</code> GET, POST, PATCH, <code>/hubs/activation-requests/</code> list, <code>approve</code>, <code>reject</code>, <code>/admin/users/</code> GET and PATCH, <code>/tags/</code> list, <code>merge</code>, DELETE, <code>/pages/</code> GET, POST, PATCH, DELETE, PATCH <code>/hubs/{id}/</code></td>
+<td><code>SchoolsManager</code>, <code>SchoolAdminRow</code> (<code>school</code>, <code>onUpdated</code>), <code>SchoolFormModal</code> (<code>school</code>, <code>onClose</code>, <code>onSaved</code>), <code>ActivationRequestsQueue</code>, <code>UsersManager</code>, <code>TagsManager</code>, <code>TagMergeControl</code> (<code>tag</code>, <code>onMerged</code>, <code>onCancel</code>), <code>PagesManager</code>, <code>PageFormModal</code> (<code>page</code>, <code>onClose</code>, <code>onSaved</code>), <code>HubStatusControl</code> (<code>hub</code>, <code>onChanged</code>), <code>MobileAppManager</code></td>
+<td><code>/schools/</code> GET, POST, PATCH, <code>/hubs/activation-requests/</code> list, <code>approve</code>, <code>reject</code>, <code>/admin/users/</code> GET and PATCH, <code>/tags/</code> list, <code>merge</code>, DELETE, <code>/pages/</code> GET, POST, PATCH, DELETE, PATCH <code>/hubs/{id}/</code>, <code>/admin/mobile-app/</code> GET and PATCH</td>
 </tr>
 </tbody>
 </table>
@@ -1916,6 +1936,10 @@ optional catch-all.</p>
 <td>UsersManager</td>
 </tr>
 <tr>
+<td><code>/mobile-app/</code>, <code>/admin/mobile-app/</code></td>
+<td>AppPromoBanner, GetAppLinks, MobileAppManager</td>
+</tr>
+<tr>
 <td><code>/pages/...</code></td>
 <td>PagesDropdown, StaffGuides, PagesManager, PageFormModal, pages/[slug]</td>
 </tr>
@@ -1952,6 +1976,7 @@ optional catch-all.</p>
 <li>Notification and report links come from <code>link_target</code>, <code>null</code> means no link.</li>
 <li>Reports are private: <code>/my-reports</code> only, never on the profile, never reviewer or
   escalation data.</li>
+<li>AppPromoBanner is a fixed bar. It sets <code>--promo-offset</code> on <code>&lt;html&gt;</code> (AskFab rises above it) and pads <code>&lt;body&gt;</code>, and removes both when hidden. Never add a second fixed bottom element without reading that variable.</li>
 <li><code>router.refresh()</code> updates server props but never resets a client component's own state,
   reset loading state explicitly after a success.</li>
 </ul>
