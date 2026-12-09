@@ -3,6 +3,7 @@ import { School, Tag, ArrowRight } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { schoolUrl } from "@/lib/urls";
 import HeroSearchBar from "@/components/home/HeroSearchBar";
+import HeroDecor, { HeroTitle } from "@/components/home/HeroDecor";
 import RecentQuestionsList from "@/components/home/RecentQuestionsList";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -64,16 +65,20 @@ export default async function HomePage() {
       />
 
       <section className="full-bleed -mt-6 relative overflow-hidden border-b border-gray-200/70 dark:border-gray-800/70 mb-10">
-        <div
-          className="absolute inset-0 bg-accent/15 dark:bg-accent/10 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-cover.webp')" }}
-        />
+        {/* Colour tint under the art */}
+        <div className="absolute inset-0 bg-accent/15 dark:bg-accent/10" />
+
+        {/* 520px and up: the wide illustration. Hidden below that, so a phone
+            never downloads it. */}
+        <div className="absolute inset-0 hidden min-[520px]:block bg-cover bg-center bg-[url('/hero-cover.webp')]" />
+
+        {/* Phones: decoration drawn in code, see HeroDecor */}
+        <HeroDecor />
+
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
 
-        <div className="relative px-6 py-16 sm:py-20 text-center max-w-xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
-            Academia Atlas
-          </h1>
+        <div className="relative px-6 py-14 sm:py-20 text-center max-w-xl mx-auto">
+          <HeroTitle>Academia Atlas</HeroTitle>
           <p className="mb-7">
             Academic answers for Nigerian tertiary students, organized by schools, searchable, and here for the next students who need them.
           </p>
